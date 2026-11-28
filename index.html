@@ -31,60 +31,53 @@
     .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;font-weight:700}
 
     /* ===== Poster ===== */
-    .poster{width:720px;min-height:960px;background:#fff;padding:22px 28px 18px;position:relative;display:flex;flex-direction:column}
-    .tag{align-self:center;background:var(--red);color:#fff;font-weight:800;font-size:19px;letter-spacing:4px;padding:8px 24px;border-radius:3px}
-    .title{text-align:center;font-size:50px;font-weight:900;margin:14px 0 8px;line-height:1.15}
-    .title em{font-style:normal;color:var(--red)}
+    .poster{width:720px;min-height:960px;background:#fff;padding:22px 28px 18px;display:flex;flex-direction:column}
+    .tag{align-self:center;background:var(--red);color:#fff;font-weight:800;font-size:18px;letter-spacing:4px;padding:8px 24px;border-radius:3px}
+    .title{text-align:center;font-size:48px;font-weight:900;margin:14px 0 8px;line-height:1.15}
+    .title em,.red{font-style:normal;color:var(--red)}
     .subtitle{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:2px;color:#333;margin-bottom:12px}
     .subtitle:before,.subtitle:after{content:"";flex:1;height:2px;background:var(--dark)}
-    .banner{background:var(--pink);border-radius:10px;padding:11px 14px;font-size:17px;font-weight:800;margin-bottom:10px}
-    .banner em,.red{font-style:normal;color:var(--red)}
+    .banner{background:var(--pink);border-radius:10px;padding:11px 14px;font-size:16.5px;font-weight:800;margin-bottom:10px;text-align:center}
+    .banner em{font-style:normal;color:var(--red)}
     .strip{background:var(--dark);color:#fff;border-radius:8px;padding:9px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;margin-bottom:10px}
     .strip b{color:#ff8fa0}
-    .two{display:flex;gap:12px;margin-bottom:10px}
-    .box{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
-    .donutbox{flex:0 0 268px;text-align:center}
-    .legend{text-align:left;font-size:13px;margin-top:6px}
-    .legend div{padding:5px 0;border-bottom:1px dashed var(--line)}
-    .legend div:last-child{border:0}
-    .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-    .legend small{color:var(--grey);font-size:11px}
-    .cards{flex:1;display:flex;flex-direction:column;gap:8px}
-    .card{border:2px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px;background:#fffafb;flex:1}
-    .num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-    .card .tx{flex:1;min-width:0}
-    .card .tx b{font-size:15.5px;display:block}
-    .card .tx span{font-size:11.5px;color:#666;line-height:1.45;display:block}
-    .card .amt{font-size:21px;font-weight:900;color:var(--red);white-space:nowrap;text-align:right}
-    .card .amt small{display:block;font-size:11px;font-weight:600;color:#666}
-    table.t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
-    table.t th{background:var(--red);color:#fff;padding:8px 6px;font-size:13.5px}
-    table.t th:first-child{border-radius:8px 0 0 0}table.t th:last-child{border-radius:0 8px 0 0}
-    table.t td{padding:7px 8px;border-bottom:1px solid #f0dfe2}
-    table.t tr:nth-child(odd) td{background:#fff6f7}
-    table.t td small{color:var(--grey);font-weight:400}
-    table.t .a{color:var(--red);font-weight:800;white-space:nowrap}
-    table.t.c td{text-align:center}
-    .note{border-left:5px solid var(--red);background:#f6f6f7;border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;line-height:1.6;color:#444;margin-bottom:10px}
-    .note b{color:var(--red)}
-    .total{border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-    .total .row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
-    .total .row b{font-size:16px}.total .row span{font-size:30px;font-weight:900;color:var(--red);line-height:1}
-    .total .row span small{font-size:13px;color:#666;font-weight:600}
-    .prog{display:flex;border-radius:7px;overflow:hidden;color:#fff;font-weight:800;font-size:13px}
-    .prog div{padding:7px 8px;text-align:center}
-    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-    .g2 .box{background:#fffafb}
-    .g2 .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-    .g2 .h b{font-size:16px;display:flex;align-items:center;gap:8px}
-    .g2 .h span{font-size:22px;font-weight:900;color:var(--red)}
-    .g2 p{font-size:12px;color:#555;line-height:1.5}
-    .g2 .usd{font-size:13px;font-weight:800;color:var(--red);margin-top:4px}
-    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+    .sec{font-size:16px;font-weight:900;margin:4px 0 8px;display:flex;align-items:center;gap:8px}
+    .sec:before{content:"";width:5px;height:18px;background:var(--red);border-radius:2px}
+    .sec small{font-size:11.5px;font-weight:400;color:var(--grey)}
+
+    /* 功能頁：痛點卡 */
+    .pains{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .pain{border:2px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fffafb}
+    .pain .q{background:#f4f4f5;padding:8px 12px;font-size:13px;color:#444;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+    .pain .q i{font-style:normal;flex:0 0 auto;background:#555;color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;margin-top:1px}
+    .pain .a{padding:9px 12px 10px;flex:1}
+    .pain .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px}
+    .pain .h b{font-size:15.5px}
+    .pain .h span{font-size:21px;font-weight:900;color:var(--red);white-space:nowrap}
+    .pain p{font-size:12px;color:#555;line-height:1.55}
+    .flow{display:flex;align-items:stretch;gap:4px;margin-bottom:10px}
+    .flow div{flex:1;border-radius:8px;padding:8px 6px;text-align:center;font-size:11.5px;line-height:1.45;color:#fff}
+    .flow div b{display:block;font-size:13px}
+    .flow s{text-decoration:none;align-self:center;color:var(--red);font-weight:900;font-size:16px}
+
+    /* 金額頁 */
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
     .kpi{border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;background:#fffafb}
     .kpi span{font-size:12px;color:#666;display:block}
     .kpi b{font-size:20px;color:var(--red);font-weight:900;display:block;margin-top:3px}
     .kpi small{font-size:11px;color:var(--grey)}
+    table.t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+    table.t th{background:var(--red);color:#fff;padding:7px 6px;font-size:13px}
+    table.t th:first-child{border-radius:8px 0 0 0}table.t th:last-child{border-radius:0 8px 0 0}
+    table.t td{padding:6px 8px;border-bottom:1px solid #f0dfe2}
+    table.t tr:nth-child(odd) td{background:#fff6f7}
+    table.t td small{color:var(--grey);font-weight:400}
+    table.t .a{color:var(--red);font-weight:800;white-space:nowrap;text-align:right}
+    table.t.c td{text-align:center}
+    table.t.c .a{text-align:center}
+    table.t tr.sum td{background:var(--pink);font-weight:800;border-top:2px solid var(--red)}
+    .note{border-left:5px solid var(--red);background:#f6f6f7;border-radius:0 8px 8px 0;padding:9px 12px;font-size:11.5px;line-height:1.6;color:#444;margin-bottom:10px}
+    .note b{color:var(--red)}
     .foot{margin-top:auto;border-top:3px solid var(--dark);padding-top:7px;font-size:10.5px;color:var(--grey);line-height:1.55}
     .foot .pg{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
     .foot .pg i{font-style:normal;background:var(--dark);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:4px}
@@ -95,7 +88,7 @@
   <div class="app">
     <div class="panel">
       <h1>愛伴航2 海報生成器</h1>
-      <div class="sub">上傳計劃書 PDF → 自動填入 → 核對 → 下載海報</div>
+      <div class="sub">上傳計劃書 PDF → 自動填入 → 核對 → 下載 2 張海報</div>
 
       <div class="drop" id="drop">📄 <b>點擊或拖放計劃書 PDF</b><br><span style="font-size:12px;color:#777">檔案只在你的瀏覽器內讀取，不會上傳</span></div>
       <input type="file" id="file" accept="application/pdf" style="display:none">
@@ -131,7 +124,7 @@
       </div>
 
       <div style="margin-top:14px">
-        <button class="btn" onclick="dlAll()">⬇ 下載全部 3 張</button>
+        <button class="btn" onclick="dlAll()">⬇ 下載全部 2 張</button>
       </div>
       <div class="hint">如下載被瀏覽器攔截，請用「在新視窗開啟」後再試，或直接截圖。</div>
     </div>
@@ -156,132 +149,114 @@
 
   function foot(s, pg, src){
     const who = [s.agent && '顾问：' + s.agent, s.contact].filter(Boolean).join(' · ');
-    return `<div class="foot">${src}<br>根据${s.date ? s.date + '列印之' : ''}计划书整理，仅供参考，不构成投保建议；一切保障内容、金额、等候期以保单条款及正式利益说明文件为准。
-      <div class="pg"><i>0${pg} / 03</i><b>${who}</b></div></div>`;
+    return `<div class="foot">${src}<br>仅供参考，不构成投保建议；一切保障内容、金额、等候期以保单条款及正式利益说明文件为准。
+      <div class="pg"><i>0${pg} / 02</i><b>${who}</b></div></div>`;
   }
 
+  const pain = (q, h, big, p) => `<div class="pain"><div class="q"><i>担心</i><span>${q}</span></div>
+    <div class="a"><div class="h"><b>${h}</b><span>${big}</span></div><p>${p}</p></div></div>`;
+
+  /* ===== 第 1 頁：功能 ===== */
   function p1(s){
-    const early = s.sa * .2, icu1 = Math.min(s.sa * .2, 50000), dbl = Math.min(early, 25000);
     return `<div class="poster" id="p1">
-      <div class="tag">AIA 友邦香港 · 专属方案</div>
-      <div class="title"><em>「爱伴航2」</em>保什么?</div>
-      <div class="subtitle">为 ${s.name} 定制 · 分红型终身危疾计划</div>
-      <div class="banner">1份保单 = <em>危疾 + 人寿 + 分红</em>，总赔偿额高达原有保额 <em>1,100%</em></div>
-      <div class="strip"><span>受保人 <b>${s.name}（${s.gender}·${s.age}岁）</b></span><span>保额 <b>${M(s.sa)}</b></span><span>年缴 <b>${M(s.prem)}</b></span><span>缴费 <b>${s.term}年</b></span><span>保障期 <b>终身</b></span></div>
-      <div class="two">
-        <div class="box donutbox">
-          <svg width="170" height="170" viewBox="0 0 140 140">
-            <g transform="rotate(-90 70 70)" fill="none" stroke-width="24">
-              <circle cx="70" cy="70" r="50" stroke="#d7193a" stroke-dasharray="158.3 314.16"/>
-              <circle cx="70" cy="70" r="50" stroke="#ec6f80" stroke-dasharray="120.3 314.16" stroke-dashoffset="-158.3"/>
-              <circle cx="70" cy="70" r="50" stroke="#f5b9c2" stroke-dasharray="35.5 314.16" stroke-dashoffset="-278.6"/>
-            </g>
-            <text x="70" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#d7193a">115</text>
-            <text x="70" y="90" text-anchor="middle" font-size="10" fill="#555">种受保疾病</text>
-          </svg>
-          <div class="legend">
-            <div><i style="background:#d7193a"></i><b>危疾 58种</b> <small>57严重+1非严重</small></div>
-            <div><i style="background:#ec6f80"></i><b>早期危疾 44种</b> <small>原位癌、通波仔等</small></div>
-            <div><i style="background:#f5b9c2"></i><b>严重儿童疾病 13种</b> <small>自闭症等</small></div>
-          </div>
-        </div>
-        <div class="cards">
-          <div class="card"><div class="num">1</div><div class="tx"><b>严重疾病赔偿 <span class="red" style="display:inline;font-size:15.5px">57种</span></b><span>癌症、心脏病、中风、肾衰竭、器官移植、柏金逊症等</span></div><div class="amt">${M(s.sa)}<small>100% 保额</small></div></div>
-          <div class="card"><div class="num">2</div><div class="tx"><b>首10年升级保障</b><span>适用身故 / 严重疾病 / 级别二ICU，额外 +${s.upPct}%</span></div><div class="amt">+${M(s.up)}<small>首10年合共 ${M(s.sa + s.up)}</small></div></div>
-          <div class="card"><div class="num">3</div><div class="tx"><b>深切治疗保障 两级</b><span>级别一：ICU≥72小时；级别二：ICU+维生支持≥120小时及复杂手术</span></div><div class="amt">${M(icu1)}<small>级别二 ${M(s.sa)}</small></div></div>
-          <div class="card"><div class="num">4</div><div class="tx"><b>10X 多重危疾赔偿</b><span>赔满100%后，癌症/心脏病/中风/脑退化最多再赔10次</span></div><div class="amt">${M(s.sa * 11)}<small>最高总赔偿 1,100%</small></div></div>
-        </div>
+      <div class="tag">AIA 友邦香港 · 爱伴航2</div>
+      <div class="title">大病来了，<em>最怕什么?</em></div>
+      <div class="subtitle">8 个担心 · 8 个答案 · 分红型终身危疾计划</div>
+      <div class="banner">1份保单 = <em>危疾 + 人寿 + 分红</em>，保 <em>115种</em> 疾病，总赔偿最高达保额 <em>1,100%</em></div>
+      <div class="pains">
+        ${pain('「大病赔过一次，保障就没了？复发、再患别的病怎么办？」', '10X 多重危疾赔偿', '最多再赔10次',
+          '首次赔满100%后，癌症最多赔 <b class="red">6次</b>（含首次；持续、扩散、复发均可），心脏病/中风合共最多 <b class="red">3次</b>，脑退化/柏金逊 1次。每次100%保额，保障至85岁。')}
+        ${pain('「癌症治疗一拖几年，收入断了，药费却每月都要付？」', '持续癌症现金选项', '每月 5%',
+          '癌症获赔1年后仍在积极治疗，可选每月领取保额 <b class="red">5%</b>，最长 <b class="red">100个月</b>（合共500%）。与10X癌症赔偿二选一。')}
+        ${pain('「老了脑退化、柏金逊，要人长期照顾，拖累子女？」', '脑退化 / 柏金逊终身年金', '每年 6%',
+          '85岁前确诊先赔100%；1年后符合条款定义，每年再付保额 <b class="red">6%</b>，一直付到身故。')}
+        ${pain('「原位癌、通波仔这些早期病，够不上重疾就不赔？」', '早期危疾 + 儿童疾病', '57种',
+          '<b class="red">44种</b> 早期危疾（原位癌、通波仔等）＋ <b class="red">13种</b> 严重儿童疾病（自闭症、儿童糖尿病、严重哮喘等），确诊可预支部分保额。')}
+        ${pain('「意外或传染病进了ICU，但不属于危疾，没得赔？」', '深切治疗保障（两级）', '20% / 100%',
+          '级别一：入住ICU连续 <b class="red">72小时</b> 赔20%，无须使用维生仪器；级别二：ICU＋侵入性维生支持≥120小时及复杂手术赔100%。')}
+        ${pain('「刚投保这几年责任最重，保额不够用？」', '首10年升级保障', '+50% / +35%',
+          '首10个保单年度，严重疾病、身故或级别二ICU额外多赔：30岁或以下投保 <b class="red">+50%</b>，31岁或以上 <b class="red">+35%</b>，不另收保费。')}
+        ${pain('「生了病没收入，后面的保费交不起，保单断了？」', '保费豁免', '免交保费',
+          '预支赔偿累计达100%后，<b class="red">豁免余下保费</b>，保障继续。另设父母 / 配偶身故豁免保费（保单生效满2年、75岁前，须符合条款）。')}
+        ${pain('「一直健健康康，交的保费是不是白花了？」', '储蓄 + 人寿保障', '保证 + 分红',
+          '保单累积 <b class="red">保证现金价值</b> 及非保证终期分红；身故时赔付现时保额及终期分红予受益人。65岁后首次确诊早期危疾可获双倍赔偿（须符合条件，上限US$25,000）。')}
       </div>
-      <table class="t">
-        <tr><th>保障项目</th><th>保障内容</th><th>${s.name} 的赔偿额</th></tr>
-        <tr><td><b>严重疾病</b> <small>57种</small></td><td>癌症、心脏病、中风、脑退化、柏金逊症等</td><td class="a">${M(s.sa)}</td></tr>
-        <tr><td><b>非严重疾病</b> <small>1种</small></td><td>须作手术之脑动脉瘤</td><td class="a">${M(s.sa * .5)}</td></tr>
-        <tr><td><b>早期危疾</b> <small>44种</small></td><td>原位癌、通波仔、糖尿病视网膜病变等</td><td class="a">${M(early)} <small>/项</small></td></tr>
-        <tr><td><b>严重儿童疾病</b> <small>13种</small></td><td>自闭症、胰岛素依赖型糖尿病、严重哮喘等</td><td class="a">${M(early)} <small>/项</small></td></tr>
-        <tr><td><b>深切治疗</b> <small>2级</small></td><td>级别一 20% / 级别二 100%</td><td class="a">${M(icu1)} / ${M(s.sa)}</td></tr>
-        <tr><td><b>双倍早期危疾</b> <small>65岁后</small></td><td>保费缴清、未曾索偿；每保单限1次</td><td class="a">额外 ${M(dbl)}</td></tr>
-        <tr><td><b>身故赔偿</b> <small>终身</small></td><td>现时保额 + 非保证终期分红</td><td class="a">${M(s.sa)} + 分红</td></tr>
-        <tr><td><b>保费豁免</b></td><td>预支赔偿达100%后豁免余下保费；父母/配偶身故豁免（须符合条款）</td><td class="a">豁免保费</td></tr>
-      </table>
-      <div class="note"><b>温馨提示：</b>早期危疾、儿童疾病、ICU 赔偿属「预支赔偿」，会从保额中扣减。保单缮发后90日内出现的病征不受保障。</div>
-      ${foot(s, 1, '资料来源：友邦保险(国际)有限公司「爱伴航」保险计划2 产品简介及计划书。')}
+      <div class="sec">赔偿怎样运作 <small>一张保单，陪伴不同阶段</small></div>
+      <div class="flow">
+        <div style="background:#f08a98"><b>① 早期 / ICU</b>预支部分保额</div><s>›</s>
+        <div style="background:#e2506a"><b>② 严重疾病</b>赔满100%保额</div><s>›</s>
+        <div style="background:#d7193a"><b>③ 豁免保费</b>余下保费不用交</div><s>›</s>
+        <div style="background:#a8122c"><b>④ 多重赔偿</b>最多再赔10次</div><s>›</s>
+        <div style="background:#1a1a1a"><b>⑤ 长期支援</b>月付现金 / 终身年金</div>
+      </div>
+      <div class="note"><b>要留意：</b>早期危疾、儿童疾病、ICU赔偿属「预支赔偿」，会从保额中扣减。多重赔偿设等候期：一般1年，连续两次癌症为3年。保单缮发后90日内出现的病征、未披露的已有疾病等不受保障。分红为非保证。</div>
+      ${foot(s, 1, '资料来源：友邦保险(国际)有限公司「爱伴航」保险计划2 产品简介。')}
     </div>`;
   }
 
+  /* ===== 第 2 頁：金額 ===== */
   function p2(s){
-    return `<div class="poster" id="p2">
-      <div class="tag">爱伴航2 · 重大疾病额外赔付</div>
-      <div class="title"><em>癌症·中风·脑退化</em> 怎么赔?</div>
-      <div class="subtitle">10X多重危疾赔偿 · 终身年金 · 持续癌症现金</div>
-      <div class="banner">预支赔偿达 <em>100%</em> 后启动：最多再赔 <em>10次 × ${M(s.sa)}</em>，保障至 <em>85岁</em></div>
-      <div class="total">
-        <div class="row"><b>${s.name} 的总赔偿额最高可达</b><span>${M(s.sa * 11)} <small>（1,100%）</small></span></div>
-        <div class="prog"><div style="background:#8f0f25;flex:1.4">首次 ${M(s.sa)}</div><div style="background:var(--red);flex:10">10X多重危疾赔偿 · 最高 +${M(s.sa * 10)}（10次 × 100%）</div></div>
-      </div>
-      <div class="g2">
-        <div class="box"><div class="h"><b><span class="num">1</span>癌症</b><span>600%</span></div><p>含首次最多赔 <b class="red">6次</b>（持续、扩散、复发或新确诊）；两次癌症索赔须相隔 <b class="red">3年</b></p><div class="usd">每次 ${M(s.sa)} · 累计最高 ${M(s.sa * 6)}</div></div>
-        <div class="box"><div class="h"><b><span class="num">2</span>心脏病 &amp; 中风</b><span>300%</span></div><p>两者合共最多 <b class="red">3次</b>（各自最多2次）；再次索赔等候期 <b class="red">1年</b></p><div class="usd">每次 ${M(s.sa)} · 合计最高 ${M(s.sa * 3)}</div></div>
-        <div class="box"><div class="h"><b><span class="num">3</span>脑退化 &amp; 柏金逊</b><span>100%+年金</span></div><p>85岁前确诊赔1次；1年后符合定义，每年额外 <b class="red">6%</b> 终身年金直至身故</p><div class="usd">${M(s.sa)} + 每年 ${M(s.sa * .06)}</div></div>
-        <div class="box"><div class="h"><b><span class="num">4</span>持续癌症现金</b><span>500%</span></div><p>癌症获赔1年后仍在积极治疗，可选每月 <b class="red">5%</b>，最长100个月（与10X癌症赔偿二选一）</p><div class="usd">每月 ${M(s.sa * .05)} · 最高 ${M(s.sa * 5)}</div></div>
-      </div>
-      <table class="t c">
-        <tr><th>指定病症</th><th>赔偿次数</th><th>每次金额</th><th>最高累计</th><th>等候期</th></tr>
-        <tr><td><b>癌症</b></td><td>最多 6 次（含首次）</td><td class="a">${M(s.sa)}</td><td class="a">${M(s.sa * 6)}</td><td>两次癌症间 3年</td></tr>
-        <tr><td><b>心脏病</b></td><td>最多 2 次</td><td class="a">${M(s.sa)}</td><td rowspan="2" class="a">合计 ${M(s.sa * 3)}</td><td>1年</td></tr>
-        <tr><td><b>中风</b></td><td>最多 2 次</td><td class="a">${M(s.sa)}</td><td>1年</td></tr>
-        <tr><td><b>脑退化 / 柏金逊症</b></td><td>1 次 + 终身年金</td><td class="a">${M(s.sa)}</td><td class="a">+ ${M(s.sa * .06)}/年</td><td>年金前 1年</td></tr>
-        <tr><td><b>持续癌症现金</b></td><td>每月 × 100个月</td><td class="a">${M(s.sa * .05)}/月</td><td class="a">${M(s.sa * 5)}</td><td>癌症索赔后 1年</td></tr>
-      </table>
-      <div class="note"><b>怎样理解：</b>早期危疾 / ICU 等属「预支赔偿」，会扣减保额；预支合计达100%后，10X多重赔偿才启动，并豁免余下保费。若选择持续癌症现金，10X多重赔偿不再就癌症赔付，但心脏病、中风保障不受影响。多重赔偿保障至85岁。</div>
-      ${foot(s, 2, '资料来源：友邦保险(国际)「爱伴航」保险计划2 产品简介之「10X多重危疾赔偿」「持续癌症现金选项」「脑退化疾病/柏金逊终身年金赔偿」。')}
-    </div>`;
-  }
-
-  function p3(s){
+    const early = s.sa * .2, icu1 = Math.min(s.sa * .2, 50000);
     const lev = s.totalPrem ? (s.sa / s.totalPrem).toFixed(1) : '-';
+    const num = x => +String(x).replace(/,/g, '');
     const tr = s.rows.map(r => {
-      const paid = +r[1].replace(/,/g,''), g = +r[2].replace(/,/g,''), t = +r[3].replace(/,/g,''), b = +r[4].replace(/,/g,'');
+      const paid = num(r[1]), g = num(r[2]), t = num(r[3]), b = num(r[4]);
       const isAge = /[岁歲]/.test(r[0]);
       const lab = isAge ? `<b>${esc(r[0].replace('歲','岁'))}</b>` : `<b>第${esc(r[0])}年</b> <small>${s.age + (+r[0])}岁</small>`;
       const x = paid ? t / paid : 0;
       return `<tr><td>${lab}</td><td>${N(paid)}</td><td>${N(g)}</td><td class="a">${N(t)}</td><td>${x >= 1 ? '<b class="red">' + x.toFixed(1) + '倍</b>' : '<small>' + (x * 100).toFixed(0) + '%</small>'}</td><td class="a">${N(b)}</td></tr>`;
     }).join('');
-    return `<div class="poster" id="p3">
-      <div class="tag">爱伴航2 · 保费与现金价值</div>
-      <div class="title"><em>交多少</em>·能拿回多少?</div>
-      <div class="subtitle">${s.name} · ${s.age}岁投保 · ${s.term}年缴费 · 美元保单</div>
-      <div class="banner">交 <em>${s.term}年</em>、保 <em>终身</em>：保障之外，保单同时累积 <em>保证现金价值 + 非保证终期分红</em></div>
+    return `<div class="poster" id="p2">
+      <div class="tag">爱伴航2 · 专属方案金额</div>
+      <div class="title"><em>交多少</em>·<em>赔多少</em>·拿回多少</div>
+      <div class="subtitle">为 ${s.name} 定制 · 一页看懂金额</div>
+      <div class="strip"><span>受保人 <b>${s.name}（${s.gender}·${s.age}岁）</b></span><span>缴费 <b>${s.term}年</b></span><span>保障期 <b>终身</b></span><span>保单货币 <b>美元</b></span></div>
       <div class="kpis">
         <div class="kpi"><span>年缴保费</span><b>${M(s.prem)}</b><small>未含保监局征费</small></div>
-        <div class="kpi"><span>总保费</span><b>${M(s.totalPrem)}</b><small>${s.term}年合计</small></div>
+        <div class="kpi"><span>${s.term}年总保费</span><b>${M(s.totalPrem)}</b><small>交完即止</small></div>
         <div class="kpi"><span>原有保额</span><b>${M(s.sa)}</b><small>约为总保费 ${lev} 倍</small></div>
         <div class="kpi"><span>首10年保障</span><b>${M(s.sa + s.up)}</b><small>含升级保障 +${s.upPct}%</small></div>
       </div>
+
+      <div class="sec">万一生病，能拿多少</div>
+      <table class="t">
+        <tr><th style="text-align:left">情况</th><th style="text-align:left">怎样赔</th><th style="text-align:right">金额</th></tr>
+        <tr><td><b>确诊严重疾病</b> <small>首10年</small></td><td>100%保额 + 升级保障${s.upPct}%</td><td class="a">${M(s.sa + s.up)}</td></tr>
+        <tr><td><b>确诊严重疾病</b> <small>第11年起</small></td><td>100%保额 + 非保证终期分红</td><td class="a">${M(s.sa)} + 分红</td></tr>
+        <tr><td><b>早期危疾 / 严重儿童疾病</b></td><td>每项预支20%保额</td><td class="a">${M(early)} <small>/项</small></td></tr>
+        <tr><td><b>入住ICU</b> <small>非危疾原因</small></td><td>级别一 20% ／ 级别二 100%</td><td class="a">${M(icu1)} ／ ${M(s.sa)}</td></tr>
+        <tr><td><b>癌症复发、再患心脏病 / 中风</b></td><td>赔满100%后，最多再赔10次</td><td class="a">每次 ${M(s.sa)}</td></tr>
+        <tr><td><b>癌症需长期治疗</b></td><td>每月5%，最长100个月</td><td class="a">每月 ${M(s.sa * .05)}</td></tr>
+        <tr><td><b>脑退化 / 柏金逊症</b></td><td>100%保额后，每年6%终身年金</td><td class="a">每年 ${M(s.sa * .06)}</td></tr>
+        <tr><td><b>身故</b></td><td>现时保额 + 非保证终期分红（首10年另加升级保障）</td><td class="a">${M(s.sa)} + 分红</td></tr>
+        <tr class="sum"><td>最高总赔偿</td><td>首次100% + 10X多重赔偿1,000%</td><td class="a">${M(s.sa * 11)}</td></tr>
+      </table>
+
+      <div class="sec">没有索偿，保单价值有多少 <small>单位：美元</small></div>
       <table class="t c">
         <tr><th>保单年度终结</th><th>已缴保费</th><th>保证退保金额</th><th>预期退保总额<br><small style="color:#ffd5db">含非保证分红</small></th><th>相对已缴</th><th>严重疾病/身故<br><small style="color:#ffd5db">预期赔偿额</small></th></tr>
         ${tr}
       </table>
-      <div class="note"><b>必读：</b>① 金额单位为美元。「预期退保总额」及「预期赔偿额」包含<b>非保证</b>终期分红，按现时预计投资回报计算，实际金额可能较高或较低。② 首10年升级保障期满后，赔偿额会相应下降。③ 提前退保可能蒙受重大损失，早期退保金额可能为零。④ 保费率并非保证；非美元收入客户须留意汇率风险。⑤ 不同投资回报情景请参阅正式计划书。</div>
-      ${foot(s, 3, '资料来源：友邦保险(国际)有限公司「爱伴航」保险计划2（' + s.term + '年缴费）利益说明文件。')}
+      <div class="note"><b>必读：</b>① 「预期退保总额」及「预期赔偿额」包含<b>非保证</b>终期分红，按现时预计投资回报计算，实际可能较高或较低，不同回报情景请参阅正式计划书。② 首10年升级保障期满后，赔偿额会相应下降。③ 提前退保可能蒙受重大损失，早期退保金额可能为零。④ 个别疾病赔偿设有上限，级别一ICU于港澳以外地区赔偿比例较低。⑤ 保费率并非保证；非美元收入客户须留意汇率风险。</div>
+      ${foot(s, 2, '资料来源：友邦保险(国际)有限公司「爱伴航」保险计划2（' + s.term + '年缴费）利益说明文件' + (s.date ? '（' + s.date + '列印）' : '') + '。')}
     </div>`;
   }
 
   function render(){
     const s = state();
-    const titles = ['01 保什麼', '02 怎麼賠', '03 保費與現金價值'];
-    $('preview').innerHTML = [p1, p2, p3].map((f, i) =>
+    const titles = ['01 功能頁（客戶擔心 → 保障答案）', '02 金額頁（專屬方案數字）'];
+    $('preview').innerHTML = [p1, p2].map((f, i) =>
       `<div class="bar"><span>${titles[i]}</span><button class="btn ghost" onclick="dl(${i + 1})">⬇ 下載 PNG</button></div><div class="wrap">${f(s)}</div>`).join('');
   }
 
   async function dl(i){
-    const el = $('p' + i);
-    const c = await html2canvas(el, {scale: 2, backgroundColor: '#ffffff', useCORS: true});
+    const c = await html2canvas($('p' + i), {scale: 2, backgroundColor: '#ffffff', useCORS: true});
     const a = document.createElement('a');
     a.download = `爱伴航2_${$('name').value || '客户'}_0${i}.png`;
     a.href = c.toDataURL('image/png');
     document.body.appendChild(a); a.click(); a.remove();
   }
-  async function dlAll(){ for (let i = 1; i <= 3; i++){ await dl(i); await new Promise(r => setTimeout(r, 400)); } }
+  async function dlAll(){ for (let i = 1; i <= 2; i++){ await dl(i); await new Promise(r => setTimeout(r, 400)); } }
 
   /* ===== PDF 解析（盡力而為，請務必核對） ===== */
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
