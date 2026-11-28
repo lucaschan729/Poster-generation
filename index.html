@@ -3,210 +3,347 @@
   <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>計劃書海報生成器</title>
+  <title>愛伴航2 計劃書海報生成器</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:"PingFang HK","PingFang SC","Microsoft JhengHei","Microsoft YaHei","Noto Sans CJK TC",sans-serif;background:#f1f3f6;color:#222}
-    .app{display:flex;flex-wrap:wrap;gap:24px;padding:24px;max-width:1100px;margin:auto}
-    .panel{flex:1 1 300px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);align-self:flex-start}
-    .panel h1{font-size:20px;margin:0 0 12px}
-    .panel label{display:block;font-size:13px;color:#555;margin:14px 0 4px}
-    .panel input[type=text],.panel select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px}
-    .btn{display:block;width:100%;margin-top:18px;padding:12px;border:0;border-radius:8px;background:#c8102e;color:#fff;font-size:16px;cursor:pointer}
-    .btn:disabled{background:#aaa}
-    #msg{margin-top:12px;font-size:13px;line-height:1.5}
-    .ok{color:#18794e}.err{color:#c8102e}
-    .hint{font-size:12px;color:#888;margin-top:14px;line-height:1.6}
-    .stage{flex:0 0 540px;max-width:100%;overflow:auto}
+    :root{--red:#d7193a;--dark:#1a1a1a;--pink:#fdeef0;--line:#f3c9d0;--grey:#8a8a8a}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"PingFang SC","PingFang HK","Microsoft YaHei","Noto Sans SC",sans-serif;background:#f1f2f4;color:var(--dark)}
+    .app{display:flex;flex-wrap:wrap;gap:20px;padding:20px;align-items:flex-start}
+    .panel{flex:1 1 320px;max-width:400px;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+    .panel h1{font-size:20px;margin-bottom:4px}
+    .panel .sub{font-size:12px;color:var(--grey);margin-bottom:16px}
+    .panel h2{font-size:14px;margin:18px 0 8px;padding-left:8px;border-left:4px solid var(--red)}
+    .drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:var(--pink);cursor:pointer;font-size:14px}
+    .drop.over{border-color:var(--red)}
+    .drop b{color:var(--red)}
+    #status{font-size:12px;margin-top:8px;color:#555;line-height:1.6;white-space:pre-wrap}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{font-size:12px;color:#555;display:block}
+    input,select,textarea{width:100%;margin-top:4px;padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit}
+    textarea{height:170px;font-family:Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
+    .hint{font-size:11px;color:var(--grey);margin-top:4px;line-height:1.5}
+    .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+    .btn.ghost{background:#fff;color:var(--red);border:1px solid var(--red)}
+    .preview{flex:2 1 400px;min-width:0}
+    .wrap{overflow-x:auto;margin-bottom:24px}
+    .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;font-weight:700}
 
-    #poster{width:540px;min-height:760px;padding:36px 32px 24px;position:relative;background-size:cover;background-position:center;display:flex;flex-direction:column}
-    #poster>*{position:relative}
-    .tag{font-size:13px;letter-spacing:4px;opacity:.85}
-    .headline{font-size:34px;font-weight:800;line-height:1.25;margin:10px 0 6px}
-    .plan{font-size:16px;margin-bottom:18px}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-    .chip{font-size:13px;padding:6px 12px;border-radius:999px}
-    table{width:100%;border-collapse:collapse;font-size:14px}
-    th{font-size:12px;font-weight:600;padding:8px 6px;text-align:right}
-    td{padding:11px 6px;text-align:right;font-variant-numeric:tabular-nums}
-    th:first-child,td:first-child{text-align:left}
-    td small{display:block;font-size:11px;opacity:.7}
-    td.total{font-size:17px;font-weight:800}
-    td.mult{font-size:17px;font-weight:800}
-    .unit{font-size:11px;opacity:.7;text-align:right;margin-top:6px}
-    .spacer{flex:1;min-height:20px}
-    .agent{font-size:14px;font-weight:600;margin-bottom:10px}
-    .disc{font-size:10px;line-height:1.6;opacity:.75}
-
-    .t-gold{background:linear-gradient(160deg,#0d1b3d,#1b2f63 60%,#0d1b3d);color:#fff}
-    .t-gold .headline,.t-gold td.total,.t-gold td.mult{color:#f2cf7e}
-    .t-gold .chip{background:rgba(242,207,126,.15);border:1px solid rgba(242,207,126,.5)}
-    .t-gold th{border-bottom:1px solid rgba(242,207,126,.6);color:#f2cf7e}
-    .t-gold td{border-bottom:1px solid rgba(255,255,255,.12)}
-
-    .t-red{background:linear-gradient(180deg,#fff8f0,#fff);color:#2a2a2a}
-    .t-red .headline,.t-red td.total,.t-red td.mult{color:#c8102e}
-    .t-red .chip{background:#fde8ea;color:#c8102e}
-    .t-red th{border-bottom:2px solid #c8102e;color:#c8102e}
-    .t-red td{border-bottom:1px solid #eee}
-
-    .t-custom{color:#fff;background-color:#333}
-    .t-custom::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
-    .t-custom .chip{background:rgba(255,255,255,.18)}
-    .t-custom th{border-bottom:1px solid rgba(255,255,255,.7)}
-    .t-custom td{border-bottom:1px solid rgba(255,255,255,.2)}
+    /* ===== Poster ===== */
+    .poster{width:720px;min-height:960px;background:#fff;padding:22px 28px 18px;position:relative;display:flex;flex-direction:column}
+    .tag{align-self:center;background:var(--red);color:#fff;font-weight:800;font-size:19px;letter-spacing:4px;padding:8px 24px;border-radius:3px}
+    .title{text-align:center;font-size:50px;font-weight:900;margin:14px 0 8px;line-height:1.15}
+    .title em{font-style:normal;color:var(--red)}
+    .subtitle{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:2px;color:#333;margin-bottom:12px}
+    .subtitle:before,.subtitle:after{content:"";flex:1;height:2px;background:var(--dark)}
+    .banner{background:var(--pink);border-radius:10px;padding:11px 14px;font-size:17px;font-weight:800;margin-bottom:10px}
+    .banner em,.red{font-style:normal;color:var(--red)}
+    .strip{background:var(--dark);color:#fff;border-radius:8px;padding:9px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13.5px;margin-bottom:10px}
+    .strip b{color:#ff8fa0}
+    .two{display:flex;gap:12px;margin-bottom:10px}
+    .box{border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+    .donutbox{flex:0 0 268px;text-align:center}
+    .legend{text-align:left;font-size:13px;margin-top:6px}
+    .legend div{padding:5px 0;border-bottom:1px dashed var(--line)}
+    .legend div:last-child{border:0}
+    .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+    .legend small{color:var(--grey);font-size:11px}
+    .cards{flex:1;display:flex;flex-direction:column;gap:8px}
+    .card{border:2px solid var(--line);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px;background:#fffafb;flex:1}
+    .num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+    .card .tx{flex:1;min-width:0}
+    .card .tx b{font-size:15.5px;display:block}
+    .card .tx span{font-size:11.5px;color:#666;line-height:1.45;display:block}
+    .card .amt{font-size:21px;font-weight:900;color:var(--red);white-space:nowrap;text-align:right}
+    .card .amt small{display:block;font-size:11px;font-weight:600;color:#666}
+    table.t{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+    table.t th{background:var(--red);color:#fff;padding:8px 6px;font-size:13.5px}
+    table.t th:first-child{border-radius:8px 0 0 0}table.t th:last-child{border-radius:0 8px 0 0}
+    table.t td{padding:7px 8px;border-bottom:1px solid #f0dfe2}
+    table.t tr:nth-child(odd) td{background:#fff6f7}
+    table.t td small{color:var(--grey);font-weight:400}
+    table.t .a{color:var(--red);font-weight:800;white-space:nowrap}
+    table.t.c td{text-align:center}
+    .note{border-left:5px solid var(--red);background:#f6f6f7;border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;line-height:1.6;color:#444;margin-bottom:10px}
+    .note b{color:var(--red)}
+    .total{border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+    .total .row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+    .total .row b{font-size:16px}.total .row span{font-size:30px;font-weight:900;color:var(--red);line-height:1}
+    .total .row span small{font-size:13px;color:#666;font-weight:600}
+    .prog{display:flex;border-radius:7px;overflow:hidden;color:#fff;font-weight:800;font-size:13px}
+    .prog div{padding:7px 8px;text-align:center}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .g2 .box{background:#fffafb}
+    .g2 .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+    .g2 .h b{font-size:16px;display:flex;align-items:center;gap:8px}
+    .g2 .h span{font-size:22px;font-weight:900;color:var(--red)}
+    .g2 p{font-size:12px;color:#555;line-height:1.5}
+    .g2 .usd{font-size:13px;font-weight:800;color:var(--red);margin-top:4px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+    .kpi{border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;background:#fffafb}
+    .kpi span{font-size:12px;color:#666;display:block}
+    .kpi b{font-size:20px;color:var(--red);font-weight:900;display:block;margin-top:3px}
+    .kpi small{font-size:11px;color:var(--grey)}
+    .foot{margin-top:auto;border-top:3px solid var(--dark);padding-top:7px;font-size:10.5px;color:var(--grey);line-height:1.55}
+    .foot .pg{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
+    .foot .pg i{font-style:normal;background:var(--dark);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:4px}
+    .foot .pg b{color:#444;font-size:12px}
   </style>
   </head>
   <body>
   <div class="app">
     <div class="panel">
-      <h1>計劃書海報生成器</h1>
-      <label>1. 上載計劃書 PDF</label>
-      <input type="file" id="pdfFile" accept="application/pdf">
-      <label>2. 選擇模版</label>
-      <select id="theme">
-        <option value="t-gold">深藍金</option>
-        <option value="t-red">簡約紅</option>
-        <option value="t-custom">自訂背景圖</option>
-      </select>
-      <div id="bgWrap" style="display:none">
-        <label>上載背景圖（PNG / JPG）</label>
-        <input type="file" id="bgFile" accept="image/*">
+      <h1>愛伴航2 海報生成器</h1>
+      <div class="sub">上傳計劃書 PDF → 自動填入 → 核對 → 下載海報</div>
+
+      <div class="drop" id="drop">📄 <b>點擊或拖放計劃書 PDF</b><br><span style="font-size:12px;color:#777">檔案只在你的瀏覽器內讀取，不會上傳</span></div>
+      <input type="file" id="file" accept="application/pdf" style="display:none">
+      <div id="status"></div>
+
+      <h2>客戶及保單資料</h2>
+      <div class="grid">
+        <label>受保人稱呼<input id="name" value="VIP 小弟弟"></label>
+        <label>性別<select id="gender"><option>男</option><option>女</option></select></label>
+        <label>投保年齡<input id="age" type="number" value="13"></label>
+        <label>繳費年期<select id="term"><option>10</option><option selected>18</option><option>25</option></select></label>
+        <label>原有保額 (US$)<input id="sa" type="number" value="150000"></label>
+        <label>年繳保費 (US$)<input id="prem" type="number" value="3468"></label>
       </div>
-      <label>3. 展示的保單年度（逗號分隔）</label>
-      <input type="text" id="years" value="10,20,30">
-      <label>海報文字</label>
-      <select id="lang">
-        <option value="tc">繁體</option>
-        <option value="sc">简体</option>
-      </select>
-      <label>顧問姓名／聯絡方式</label>
-      <input type="text" id="agent" placeholder="例如：陳先生 WeChat: xxxx">
-      <button class="btn" id="dl" disabled>下載海報 PNG</button>
-      <div id="msg"></div>
-      <div class="hint">
-        ・PDF 只在你的瀏覽器內處理，不會上載到任何伺服器。<br>
-        ・海報上所有文字都可以直接點擊修改。<br>
-        ・下載前請對照計劃書核對數字。
+
+      <h2>利益演示表</h2>
+      <textarea id="rows">1,3468,0,0,225000
+  5,17340,867,1602,226320
+  10,34680,4332,6342,228435
+  15,52020,12560,16760,156855
+  20,62424,26819,33614,160575
+  30,62424,34697,106517,251865
+  65岁,62424,57813,393168,543015
+  85岁,62424,135755,1637135,1666395
+  100岁,62424,150000,5080620,5080620</textarea>
+      <div class="hint">每行：保單年度（或「65岁」）, 已繳保費總額, 保證退保金額, 預期退保總額, 預期嚴重疾病/身故賠償額</div>
+
+      <h2>顧問資料（顯示於頁腳）</h2>
+      <div class="grid">
+        <label>顧問姓名<input id="agent" placeholder="例如：陳小明"></label>
+        <label>聯絡方式<input id="contact" placeholder="微信 / 電話"></label>
+        <label style="grid-column:1/3">計劃書列印日期<input id="date" value="2026年11月28日"></label>
       </div>
+
+      <div style="margin-top:14px">
+        <button class="btn" onclick="dlAll()">⬇ 下載全部 3 張</button>
+      </div>
+      <div class="hint">如下載被瀏覽器攔截，請用「在新視窗開啟」後再試，或直接截圖。</div>
     </div>
-    <div class="stage"><div id="poster" class="t-gold"></div></div>
+
+    <div class="preview" id="preview"></div>
   </div>
 
   <script>
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  const $=id=>document.getElementById(id);
-  const fmt=n=>Number(n).toLocaleString('en-US');
-  const num=s=>parseInt(s.replace(/,/g,''),10);
-  let data=null;
+  const $ = id => document.getElementById(id);
+  const M = n => 'US$' + Math.round(n).toLocaleString('en-US');
+  const N = n => Math.round(n).toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
-  const L={
-    tc:{tag:'儲蓄方案摘要',head:'年繳費 · 財富長期增值',insured:'受保人',age:'歲',annual:'年繳保費',pay:'繳費',yr:'年',totalPaid:'總保費',
-        c1:'保單年度',c2:'保證現金價值',c3:'預期退保總額',c4:'相當於總保費',nth:n=>'第 '+n+' 年',times:'倍',unit:'貨幣單位：',
-        disc:'以上數字摘自計劃書，假設期內沒有提取及貸款。預期退保總額包括非保證的復歸紅利及終期分紅，實際金額可能較所示者為高或低，在某些情況下非保證金額可能為零。本海報僅供參考，並非合約，詳情請參閱完整計劃書、產品簡介及保單條款。',
-        empty:'請先上載計劃書 PDF'},
-    sc:{tag:'储蓄方案摘要',head:'年缴费 · 财富长期增值',insured:'受保人',age:'岁',annual:'年缴保费',pay:'缴费',yr:'年',totalPaid:'总保费',
-        c1:'保单年度',c2:'保证现金价值',c3:'预期退保总额',c4:'相当于总保费',nth:n=>'第 '+n+' 年',times:'倍',unit:'货币单位：',
-        disc:'以上数字摘自计划书，假设期内没有提取及贷款。预期退保总额包括非保证的复归红利及终期分红，实际金额可能较所示者为高或低，在某些情况下非保证金额可能为零。本海报仅供参考，并非合约，详情请参阅完整计划书、产品简介及保单条款。',
-        empty:'请先上载计划书 PDF'}
-  };
+  function state(){
+    const sa = +$('sa').value || 0, prem = +$('prem').value || 0, term = +$('term').value, age = +$('age').value || 0;
+    const upPct = age <= 30 ? 50 : 35;
+    const rows = $('rows').value.split('\n').map(l => l.split(/[,，\t]/).map(x => x.trim())).filter(r => r.length >= 5 && r[0]);
+    return {name: esc($('name').value || '客户'), gender: $('gender').value, age, term, sa, prem, upPct,
+      up: sa * upPct / 100, totalPrem: prem * term, rows,
+      agent: esc($('agent').value), contact: esc($('contact').value), date: esc($('date').value)};
+  }
 
-  async function parsePdf(file){
-    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),
-      cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',cMapPacked:true}).promise;
-    let head='',rows={},bad=0;
-    for(let p=1;p<=pdf.numPages;p++){
-      const page=await pdf.getPage(p);
-      const tc=await page.getTextContent();
-      const items=tc.items.filter(i=>i.str.trim()).map(i=>({s:i.str.trim(),x:i.transform[4],y:i.transform[5]}));
-      const flat=items.map(i=>i.s).join('').replace(/\s+/g,'');
-      if(p<=2) head+=flat;
-      if(!/详细说明|詳細說明/.test(flat)) continue;
-      // 按 y 座標分行，再按 x 排序，還原表格的欄位次序
-      items.sort((a,b)=>b.y-a.y||a.x-b.x);
-      const lines=[];
-      for(const it of items){
-        const last=lines[lines.length-1];
-        if(last&&Math.abs(last.y-it.y)<3) last.items.push(it); else lines.push({y:it.y,items:[it]});
-      }
-      for(const ln of lines){
-        const tk=ln.items.sort((a,b)=>a.x-b.x).flatMap(i=>i.s.split(/\s+/));
-        if(tk.length!==12||!tk.every(t=>/^[\d,]+$/.test(t))) continue;
-        const n=tk.map(num);
-        // 欄位：年度, 年齡, 已繳保費, 保證現金價值, 復歸紅利, 終期分紅, 退保總額, ...身故賠償
-        const r={year:n[0],age:n[1],paid:n[2],gcv:n[3],rb:n[4],tb:n[5],total:n[6]};
-        if(Math.abs(r.gcv+r.rb+r.tb-r.total)>3) bad++;
-        rows[r.year]=r;
-      }
-    }
-    const list=Object.values(rows).sort((a,b)=>a.year-b.year);
-    if(!list.length) throw new Error('找不到「詳細說明」表格，這份 PDF 的格式可能不同。');
-    let m=head.match(/建[议議][书書]摘要：(.+?（\d+年[缴繳][费費]）)/)||head.match(/([\u4e00-\u9fff]+(?:计划|計劃)（\d+年[缴繳][费費]）)/);
-    const plan=m?m[1].replace(/^.*有限公司/,''):'';
-    const pay=(plan.match(/（(\d+)年/)||[])[1]||'';
-    const sex=(head.match(/性[别別]：(男|女)/)||[])[1]||'';
-    const cur=(head.match(/[货貨][币幣]：(美元|港元|港[币幣]|人民[币幣]|澳[门門][币幣])/)||[])[1]||'';
-    return {plan,pay,sex,cur,rows,list,bad,
-      issueAge:list[0].age-list[0].year,
-      annual:list[0].paid,
-      totalPaid:Math.max(...list.map(r=>r.paid))};
+  function foot(s, pg, src){
+    const who = [s.agent && '顾问：' + s.agent, s.contact].filter(Boolean).join(' · ');
+    return `<div class="foot">${src}<br>根据${s.date ? s.date + '列印之' : ''}计划书整理，仅供参考，不构成投保建议；一切保障内容、金额、等候期以保单条款及正式利益说明文件为准。
+      <div class="pg"><i>0${pg} / 03</i><b>${who}</b></div></div>`;
+  }
+
+  function p1(s){
+    const early = s.sa * .2, icu1 = Math.min(s.sa * .2, 50000), dbl = Math.min(early, 25000);
+    return `<div class="poster" id="p1">
+      <div class="tag">AIA 友邦香港 · 专属方案</div>
+      <div class="title"><em>「爱伴航2」</em>保什么?</div>
+      <div class="subtitle">为 ${s.name} 定制 · 分红型终身危疾计划</div>
+      <div class="banner">1份保单 = <em>危疾 + 人寿 + 分红</em>，总赔偿额高达原有保额 <em>1,100%</em></div>
+      <div class="strip"><span>受保人 <b>${s.name}（${s.gender}·${s.age}岁）</b></span><span>保额 <b>${M(s.sa)}</b></span><span>年缴 <b>${M(s.prem)}</b></span><span>缴费 <b>${s.term}年</b></span><span>保障期 <b>终身</b></span></div>
+      <div class="two">
+        <div class="box donutbox">
+          <svg width="170" height="170" viewBox="0 0 140 140">
+            <g transform="rotate(-90 70 70)" fill="none" stroke-width="24">
+              <circle cx="70" cy="70" r="50" stroke="#d7193a" stroke-dasharray="158.3 314.16"/>
+              <circle cx="70" cy="70" r="50" stroke="#ec6f80" stroke-dasharray="120.3 314.16" stroke-dashoffset="-158.3"/>
+              <circle cx="70" cy="70" r="50" stroke="#f5b9c2" stroke-dasharray="35.5 314.16" stroke-dashoffset="-278.6"/>
+            </g>
+            <text x="70" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#d7193a">115</text>
+            <text x="70" y="90" text-anchor="middle" font-size="10" fill="#555">种受保疾病</text>
+          </svg>
+          <div class="legend">
+            <div><i style="background:#d7193a"></i><b>危疾 58种</b> <small>57严重+1非严重</small></div>
+            <div><i style="background:#ec6f80"></i><b>早期危疾 44种</b> <small>原位癌、通波仔等</small></div>
+            <div><i style="background:#f5b9c2"></i><b>严重儿童疾病 13种</b> <small>自闭症等</small></div>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="num">1</div><div class="tx"><b>严重疾病赔偿 <span class="red" style="display:inline;font-size:15.5px">57种</span></b><span>癌症、心脏病、中风、肾衰竭、器官移植、柏金逊症等</span></div><div class="amt">${M(s.sa)}<small>100% 保额</small></div></div>
+          <div class="card"><div class="num">2</div><div class="tx"><b>首10年升级保障</b><span>适用身故 / 严重疾病 / 级别二ICU，额外 +${s.upPct}%</span></div><div class="amt">+${M(s.up)}<small>首10年合共 ${M(s.sa + s.up)}</small></div></div>
+          <div class="card"><div class="num">3</div><div class="tx"><b>深切治疗保障 两级</b><span>级别一：ICU≥72小时；级别二：ICU+维生支持≥120小时及复杂手术</span></div><div class="amt">${M(icu1)}<small>级别二 ${M(s.sa)}</small></div></div>
+          <div class="card"><div class="num">4</div><div class="tx"><b>10X 多重危疾赔偿</b><span>赔满100%后，癌症/心脏病/中风/脑退化最多再赔10次</span></div><div class="amt">${M(s.sa * 11)}<small>最高总赔偿 1,100%</small></div></div>
+        </div>
+      </div>
+      <table class="t">
+        <tr><th>保障项目</th><th>保障内容</th><th>${s.name} 的赔偿额</th></tr>
+        <tr><td><b>严重疾病</b> <small>57种</small></td><td>癌症、心脏病、中风、脑退化、柏金逊症等</td><td class="a">${M(s.sa)}</td></tr>
+        <tr><td><b>非严重疾病</b> <small>1种</small></td><td>须作手术之脑动脉瘤</td><td class="a">${M(s.sa * .5)}</td></tr>
+        <tr><td><b>早期危疾</b> <small>44种</small></td><td>原位癌、通波仔、糖尿病视网膜病变等</td><td class="a">${M(early)} <small>/项</small></td></tr>
+        <tr><td><b>严重儿童疾病</b> <small>13种</small></td><td>自闭症、胰岛素依赖型糖尿病、严重哮喘等</td><td class="a">${M(early)} <small>/项</small></td></tr>
+        <tr><td><b>深切治疗</b> <small>2级</small></td><td>级别一 20% / 级别二 100%</td><td class="a">${M(icu1)} / ${M(s.sa)}</td></tr>
+        <tr><td><b>双倍早期危疾</b> <small>65岁后</small></td><td>保费缴清、未曾索偿；每保单限1次</td><td class="a">额外 ${M(dbl)}</td></tr>
+        <tr><td><b>身故赔偿</b> <small>终身</small></td><td>现时保额 + 非保证终期分红</td><td class="a">${M(s.sa)} + 分红</td></tr>
+        <tr><td><b>保费豁免</b></td><td>预支赔偿达100%后豁免余下保费；父母/配偶身故豁免（须符合条款）</td><td class="a">豁免保费</td></tr>
+      </table>
+      <div class="note"><b>温馨提示：</b>早期危疾、儿童疾病、ICU 赔偿属「预支赔偿」，会从保额中扣减。保单缮发后90日内出现的病征不受保障。</div>
+      ${foot(s, 1, '资料来源：友邦保险(国际)有限公司「爱伴航」保险计划2 产品简介及计划书。')}
+    </div>`;
+  }
+
+  function p2(s){
+    return `<div class="poster" id="p2">
+      <div class="tag">爱伴航2 · 重大疾病额外赔付</div>
+      <div class="title"><em>癌症·中风·脑退化</em> 怎么赔?</div>
+      <div class="subtitle">10X多重危疾赔偿 · 终身年金 · 持续癌症现金</div>
+      <div class="banner">预支赔偿达 <em>100%</em> 后启动：最多再赔 <em>10次 × ${M(s.sa)}</em>，保障至 <em>85岁</em></div>
+      <div class="total">
+        <div class="row"><b>${s.name} 的总赔偿额最高可达</b><span>${M(s.sa * 11)} <small>（1,100%）</small></span></div>
+        <div class="prog"><div style="background:#8f0f25;flex:1.4">首次 ${M(s.sa)}</div><div style="background:var(--red);flex:10">10X多重危疾赔偿 · 最高 +${M(s.sa * 10)}（10次 × 100%）</div></div>
+      </div>
+      <div class="g2">
+        <div class="box"><div class="h"><b><span class="num">1</span>癌症</b><span>600%</span></div><p>含首次最多赔 <b class="red">6次</b>（持续、扩散、复发或新确诊）；两次癌症索赔须相隔 <b class="red">3年</b></p><div class="usd">每次 ${M(s.sa)} · 累计最高 ${M(s.sa * 6)}</div></div>
+        <div class="box"><div class="h"><b><span class="num">2</span>心脏病 &amp; 中风</b><span>300%</span></div><p>两者合共最多 <b class="red">3次</b>（各自最多2次）；再次索赔等候期 <b class="red">1年</b></p><div class="usd">每次 ${M(s.sa)} · 合计最高 ${M(s.sa * 3)}</div></div>
+        <div class="box"><div class="h"><b><span class="num">3</span>脑退化 &amp; 柏金逊</b><span>100%+年金</span></div><p>85岁前确诊赔1次；1年后符合定义，每年额外 <b class="red">6%</b> 终身年金直至身故</p><div class="usd">${M(s.sa)} + 每年 ${M(s.sa * .06)}</div></div>
+        <div class="box"><div class="h"><b><span class="num">4</span>持续癌症现金</b><span>500%</span></div><p>癌症获赔1年后仍在积极治疗，可选每月 <b class="red">5%</b>，最长100个月（与10X癌症赔偿二选一）</p><div class="usd">每月 ${M(s.sa * .05)} · 最高 ${M(s.sa * 5)}</div></div>
+      </div>
+      <table class="t c">
+        <tr><th>指定病症</th><th>赔偿次数</th><th>每次金额</th><th>最高累计</th><th>等候期</th></tr>
+        <tr><td><b>癌症</b></td><td>最多 6 次（含首次）</td><td class="a">${M(s.sa)}</td><td class="a">${M(s.sa * 6)}</td><td>两次癌症间 3年</td></tr>
+        <tr><td><b>心脏病</b></td><td>最多 2 次</td><td class="a">${M(s.sa)}</td><td rowspan="2" class="a">合计 ${M(s.sa * 3)}</td><td>1年</td></tr>
+        <tr><td><b>中风</b></td><td>最多 2 次</td><td class="a">${M(s.sa)}</td><td>1年</td></tr>
+        <tr><td><b>脑退化 / 柏金逊症</b></td><td>1 次 + 终身年金</td><td class="a">${M(s.sa)}</td><td class="a">+ ${M(s.sa * .06)}/年</td><td>年金前 1年</td></tr>
+        <tr><td><b>持续癌症现金</b></td><td>每月 × 100个月</td><td class="a">${M(s.sa * .05)}/月</td><td class="a">${M(s.sa * 5)}</td><td>癌症索赔后 1年</td></tr>
+      </table>
+      <div class="note"><b>怎样理解：</b>早期危疾 / ICU 等属「预支赔偿」，会扣减保额；预支合计达100%后，10X多重赔偿才启动，并豁免余下保费。若选择持续癌症现金，10X多重赔偿不再就癌症赔付，但心脏病、中风保障不受影响。多重赔偿保障至85岁。</div>
+      ${foot(s, 2, '资料来源：友邦保险(国际)「爱伴航」保险计划2 产品简介之「10X多重危疾赔偿」「持续癌症现金选项」「脑退化疾病/柏金逊终身年金赔偿」。')}
+    </div>`;
+  }
+
+  function p3(s){
+    const lev = s.totalPrem ? (s.sa / s.totalPrem).toFixed(1) : '-';
+    const tr = s.rows.map(r => {
+      const paid = +r[1].replace(/,/g,''), g = +r[2].replace(/,/g,''), t = +r[3].replace(/,/g,''), b = +r[4].replace(/,/g,'');
+      const isAge = /[岁歲]/.test(r[0]);
+      const lab = isAge ? `<b>${esc(r[0].replace('歲','岁'))}</b>` : `<b>第${esc(r[0])}年</b> <small>${s.age + (+r[0])}岁</small>`;
+      const x = paid ? t / paid : 0;
+      return `<tr><td>${lab}</td><td>${N(paid)}</td><td>${N(g)}</td><td class="a">${N(t)}</td><td>${x >= 1 ? '<b class="red">' + x.toFixed(1) + '倍</b>' : '<small>' + (x * 100).toFixed(0) + '%</small>'}</td><td class="a">${N(b)}</td></tr>`;
+    }).join('');
+    return `<div class="poster" id="p3">
+      <div class="tag">爱伴航2 · 保费与现金价值</div>
+      <div class="title"><em>交多少</em>·能拿回多少?</div>
+      <div class="subtitle">${s.name} · ${s.age}岁投保 · ${s.term}年缴费 · 美元保单</div>
+      <div class="banner">交 <em>${s.term}年</em>、保 <em>终身</em>：保障之外，保单同时累积 <em>保证现金价值 + 非保证终期分红</em></div>
+      <div class="kpis">
+        <div class="kpi"><span>年缴保费</span><b>${M(s.prem)}</b><small>未含保监局征费</small></div>
+        <div class="kpi"><span>总保费</span><b>${M(s.totalPrem)}</b><small>${s.term}年合计</small></div>
+        <div class="kpi"><span>原有保额</span><b>${M(s.sa)}</b><small>约为总保费 ${lev} 倍</small></div>
+        <div class="kpi"><span>首10年保障</span><b>${M(s.sa + s.up)}</b><small>含升级保障 +${s.upPct}%</small></div>
+      </div>
+      <table class="t c">
+        <tr><th>保单年度终结</th><th>已缴保费</th><th>保证退保金额</th><th>预期退保总额<br><small style="color:#ffd5db">含非保证分红</small></th><th>相对已缴</th><th>严重疾病/身故<br><small style="color:#ffd5db">预期赔偿额</small></th></tr>
+        ${tr}
+      </table>
+      <div class="note"><b>必读：</b>① 金额单位为美元。「预期退保总额」及「预期赔偿额」包含<b>非保证</b>终期分红，按现时预计投资回报计算，实际金额可能较高或较低。② 首10年升级保障期满后，赔偿额会相应下降。③ 提前退保可能蒙受重大损失，早期退保金额可能为零。④ 保费率并非保证；非美元收入客户须留意汇率风险。⑤ 不同投资回报情景请参阅正式计划书。</div>
+      ${foot(s, 3, '资料来源：友邦保险(国际)有限公司「爱伴航」保险计划2（' + s.term + '年缴费）利益说明文件。')}
+    </div>`;
   }
 
   function render(){
-    const t=L[$('lang').value],P=$('poster');
-    P.className=$('theme').value;
-    if(!data){P.innerHTML='<div class="spacer"></div><div style="text-align:center;opacity:.7">'+t.empty+'</div><div class="spacer"></div>';return;}
-    const ys=$('years').value.split(/[,，\s]+/).map(Number).filter(y=>data.rows[y]);
-    const body=ys.map(y=>{const r=data.rows[y];return `<tr>
-      <td>${t.nth(y)}<small>${r.age} ${t.age}</small></td>
-      <td>${fmt(r.gcv)}</td>
-      <td class="total">${fmt(r.total)}</td>
-      <td class="mult">${(r.total/data.totalPaid).toFixed(1)} ${t.times}</td></tr>`}).join('');
-    P.innerHTML=`
-      <div class="tag" contenteditable>${t.tag}</div>
-      <div class="headline" contenteditable>${data.pay} ${t.head}</div>
-      <div class="plan" contenteditable>${data.plan}</div>
-      <div class="chips">
-        <span class="chip" contenteditable>${t.insured}：${data.issueAge} ${t.age} ${data.sex}</span>
-        <span class="chip" contenteditable>${t.annual}：${fmt(data.annual)}</span>
-        <span class="chip" contenteditable>${t.pay} ${data.pay} ${t.yr}</span>
-        <span class="chip" contenteditable>${t.totalPaid}：${fmt(data.totalPaid)}</span>
-      </div>
-      <table><thead><tr><th>${t.c1}</th><th>${t.c2}</th><th>${t.c3}</th><th>${t.c4}</th></tr></thead>
-      <tbody contenteditable>${body}</tbody></table>
-      <div class="unit" contenteditable>${t.unit}${data.cur}</div>
-      <div class="spacer"></div>
-      <div class="agent" contenteditable>${$('agent').value}</div>
-      <div class="disc" contenteditable>${t.disc}</div>`;
+    const s = state();
+    const titles = ['01 保什麼', '02 怎麼賠', '03 保費與現金價值'];
+    $('preview').innerHTML = [p1, p2, p3].map((f, i) =>
+      `<div class="bar"><span>${titles[i]}</span><button class="btn ghost" onclick="dl(${i + 1})">⬇ 下載 PNG</button></div><div class="wrap">${f(s)}</div>`).join('');
   }
 
-  $('pdfFile').onchange=async e=>{
-    const f=e.target.files[0]; if(!f) return;
-    $('msg').className='';$('msg').textContent='讀取中…';
+  async function dl(i){
+    const el = $('p' + i);
+    const c = await html2canvas(el, {scale: 2, backgroundColor: '#ffffff', useCORS: true});
+    const a = document.createElement('a');
+    a.download = `爱伴航2_${$('name').value || '客户'}_0${i}.png`;
+    a.href = c.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function dlAll(){ for (let i = 1; i <= 3; i++){ await dl(i); await new Promise(r => setTimeout(r, 400)); } }
+
+  /* ===== PDF 解析（盡力而為，請務必核對） ===== */
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  async function readPdf(file){
+    $('status').textContent = '正在讀取 PDF…';
     try{
-      data=await parsePdf(f);
-      const d=[10,20,30],a65=data.list.find(r=>r.age===65),a85=data.list.find(r=>r.age===85);
-      [a65,a85].forEach(r=>{if(r&&!d.includes(r.year))d.push(r.year)});
-      $('years').value=d.filter(y=>data.rows[y]).sort((a,b)=>a-b).join(',');
-      $('msg').className=data.bad?'err':'ok';
-      $('msg').textContent=data.bad
-        ?`已讀取 ${data.list.length} 個年度，但有 ${data.bad} 行數字對不上（保證＋紅利＋分紅≠總額），請仔細核對。`
-        :`已讀取 ${data.list.length} 個保單年度，數字已通過加總檢查。`;
-      $('dl').disabled=false;
-    }catch(err){data=null;$('dl').disabled=true;$('msg').className='err';$('msg').textContent='讀取失敗：'+err.message;}
+      const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer(),
+        cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/', cMapPacked: true}).promise;
+      let lines = [];
+      for (let p = 1; p <= pdf.numPages; p++){
+        const tc = await (await pdf.getPage(p)).getTextContent();
+        const map = {};
+        tc.items.forEach(it => { const y = Math.round(it.transform[5] / 3); (map[y] = map[y] || []).push(it); });
+        Object.keys(map).sort((a, b) => b - a).forEach(y =>
+          lines.push(map[y].sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(' ').replace(/\s+/g, ' ').trim()));
+      }
+      parse(lines);
+    }catch(e){ $('status').textContent = '❌ 無法讀取此 PDF（' + e.message + '）。請手動填寫下方欄位。'; }
+  }
+
+  function parse(lines){
+    const all = lines.join('\n'), got = [], miss = [];
+    const set = (id, v, label) => { if (v){ $(id).value = v; got.push(label); } else miss.push(label); };
+    const num = x => x && x.replace(/,/g, '');
+
+    let m = all.match(/受保人(?:姓名)?\s*[:：]?\s*([^\n]+?)\s*(?:[（(]|性[别別]|年[龄齡]|\n)/);
+    set('name', m && m[1].trim().slice(0, 12), '稱呼');
+    m = all.match(/年[龄齡]\s*[:：]?\s*(\d{1,2})/) || all.match(/(\d{1,2})\s*[岁歲]/);
+    set('age', m && m[1], '年齡');
+    m = all.match(/(男|女)性?/); if (m) $('gender').value = m[1];
+    m = all.match(/(10|18|25)\s*年\s*[缴繳]/) || all.match(/供款年期\s*[:：]?\s*(10|18|25)/);
+    set('term', m && m[1], '繳費年期');
+    m = all.match(/保[险險][计計][划劃]\s*2[^\n\d]*?([\d,]{5,})\s+([\d,]+\.\d{2})/);
+    set('sa', m && num(m[1]), '保額'); set('prem', m && Math.round(num(m[2])), '年繳保費');
+    m = all.match(/列印日期\s*[:：]?\s*(\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[-\/]\d{1,2}[-\/]\d{4})/);
+    set('date', m && m[1].replace(/\s/g, ''), '列印日期');
+
+    const rows = [], seen = {};
+    lines.forEach(l => {
+      const r = l.match(/^(?:[年龄齡]*\s*)?(\d{1,3})\s*([岁歲])?\s+((?:-?[\d,]+\s*){4,})$/);
+      if (!r) return;
+      const a = r[3].trim().split(/\s+/).map(num);
+      const key = r[1] + (r[2] ? '岁' : '');
+      if (seen[key]) return; seen[key] = 1;
+      const pick = a.length >= 7 ? [a[0], a[1], a[3], a[6]] : [a[0], a[1], a[2], a[3]];
+      rows.push([key, ...pick].join(','));
+    });
+    if (rows.length >= 3){ $('rows').value = rows.join('\n'); got.push('利益演示表（' + rows.length + '行）'); } else miss.push('利益演示表');
+
+    $('status').textContent = (got.length ? '✅ 已自動填入：' + got.join('、') : '') +
+      (miss.length ? '\n⚠️ 未能識別（請手動填寫）：' + miss.join('、') : '') + '\n請逐項核對後再下載。';
     render();
-  };
-  $('theme').onchange=()=>{$('bgWrap').style.display=$('theme').value==='t-custom'?'block':'none';
-    if($('theme').value!=='t-custom')$('poster').style.backgroundImage='';render();};
-  $('bgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{$('poster').style.backgroundImage='url('+r.result+')'};r.readAsDataURL(f);};
-  ['years','lang','agent'].forEach(id=>$(id).onchange=render);
-  $('dl').onclick=async()=>{
-    const c=await html2canvas($('poster'),{scale:3,useCORS:true,backgroundColor:null});
-    const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='poster_'+Date.now()+'.png';a.click();
-  };
+  }
+
+  const drop = $('drop');
+  drop.onclick = () => $('file').click();
+  $('file').onchange = e => e.target.files[0] && readPdf(e.target.files[0]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); e.dataTransfer.files[0] && readPdf(e.dataTransfer.files[0]); };
+  document.querySelectorAll('.panel input:not([type=file]), .panel select, .panel textarea').forEach(el => el.addEventListener('input', render));
   render();
   </script>
   </body>
